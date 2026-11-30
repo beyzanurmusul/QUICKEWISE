@@ -1,0 +1,57 @@
+edge_id,from_node,to_node,travel_min,road_type,road_name
+E001,N1-J1,N1-J2,1.85,LOCAL,Atatürk Caddesi
+E002,N1-J2,N1-J3,1.77,LOCAL,Atatürk Caddesi
+E003,N1-J4,N1-J5,1.66,LOCAL,Lale Sokak
+E004,N1-J5,N1-J6,1.81,LOCAL,Lale Sokak
+E005,N1-J1,N1-J4,1.55,LOCAL,Menekşe Sokak
+E006,N1-J2,N1-J5,1.90,LOCAL,Zeytinlik Caddesi
+E007,N1-J3,N1-J6,1.73,LOCAL,Kardelen Sokak
+E008,N2-J1,N2-J2,1.69,LOCAL,Cumhuriyet Caddesi
+E009,N2-J2,N2-J3,1.63,LOCAL,Cumhuriyet Caddesi
+E010,N2-J4,N2-J5,1.52,LOCAL,Akasya Sokak
+E011,N2-J5,N2-J6,1.91,LOCAL,Akasya Sokak
+E012,N2-J1,N2-J4,1.65,LOCAL,Gül Sokak
+E013,N2-J2,N2-J5,1.70,LOCAL,İnönü Caddesi
+E014,N2-J3,N2-J6,1.52,LOCAL,Manolya Sokak
+E015,N3-J1,N3-J2,1.65,LOCAL,Barış Caddesi
+E016,N3-J2,N3-J3,1.85,LOCAL,Barış Caddesi
+E017,N3-J4,N3-J5,1.79,LOCAL,Ihlamur Sokak
+E018,N3-J5,N3-J6,1.87,LOCAL,Ihlamur Sokak
+E019,N3-J1,N3-J4,1.55,LOCAL,Defne Sokak
+E020,N3-J2,N3-J5,1.78,LOCAL,Fatih Caddesi
+E021,N3-J3,N3-J6,1.71,LOCAL,Erguvan Sokak
+E022,C01,N1-J6,4.70,MAIN,Çınar Bulvarı
+E023,C01,N2-J4,5.52,MAIN,Papatya Bulvarı
+E024,C01,N3-J2,4.41,MAIN,Yıldız Bulvarı
+E025,N1-J3,N2-J1,7.98,MAIN,Dostluk Caddesi
+E026,N2-J4,N3-J3,9.97,MAIN,Köprübaşı Caddesi
+E027,N1-J3,NODE-B001,0.43,ACCESS,Bahar Apartmanı Giriş Yolu
+E028,N1-J5,NODE-B002,0.34,ACCESS,Toprak Apartmanı Giriş Yolu
+E029,N1-J6,NODE-B003,0.49,ACCESS,Başak Apartmanı Giriş Yolu
+E030,N1-J6,NODE-B004,0.55,ACCESS,Safir Apartmanı Giriş Yolu
+E031,N1-J1,NODE-B005,0.53,ACCESS,Nilüfer Apartmanı Giriş Yolu
+E032,N1-J4,NODE-B006,0.68,ACCESS,Sevgi Apartmanı Giriş Yolu
+E033,N1-J1,NODE-B007,0.68,ACCESS,Park Apartmanı Giriş Yolu
+E034,N1-J4,NODE-B008,0.74,ACCESS,Deniz Apartmanı Giriş Yolu
+E035,N1-J5,NODE-B009,0.51,ACCESS,Doğa Apartmanı Giriş Yolu
+E036,N1-J2,NODE-B010,0.62,ACCESS,Yonca Apartmanı Giriş Yolu
+E037,N2-J1,NODE-B011,0.42,ACCESS,Ufuk Apartmanı Giriş Yolu
+E038,N2-J5,NODE-B012,0.49,ACCESS,Kardeşler Apartmanı Giriş Yolu
+E039,N2-J3,NODE-B013,0.29,ACCESS,Şafak Apartmanı Giriş Yolu
+E040,N2-J4,NODE-B014,0.63,ACCESS,Zümrüt Apartmanı Giriş Yolu
+E041,N2-J4,NODE-B015,0.48,ACCESS,Mercan Apartmanı Giriş Yolu
+E042,N2-J2,NODE-B016,0.32,ACCESS,Pınar Apartmanı Giriş Yolu
+E043,N2-J3,NODE-B017,0.62,ACCESS,Meltem Apartmanı Giriş Yolu
+E044,N2-J6,NODE-B018,0.43,ACCESS,Kristal Apartmanı Giriş Yolu
+E045,N2-J2,NODE-B019,0.40,ACCESS,Huzur Apartmanı Giriş Yolu
+E046,N2-J5,NODE-B020,0.56,ACCESS,Elif Apartmanı Giriş Yolu
+E047,N3-J4,NODE-B021,0.54,ACCESS,Selvi Apartmanı Giriş Yolu
+E048,N3-J5,NODE-B022,0.26,ACCESS,Umut Apartmanı Giriş Yolu
+E049,N3-J3,NODE-B023,0.62,ACCESS,Güven Apartmanı Giriş Yolu
+E050,N3-J6,NODE-B024,0.57,ACCESS,Güneş Apartmanı Giriş Yolu
+E051,N3-J2,NODE-B025,0.42,ACCESS,Karanfil Apartmanı Giriş Yolu
+E052,N3-J6,NODE-B026,0.48,ACCESS,Vadi Apartmanı Giriş Yolu
+E053,N3-J5,NODE-B027,0.66,ACCESS,İnci Apartmanı Giriş Yolu
+E054,N3-J1,NODE-B028,0.66,ACCESS,Mutlu Apartmanı Giriş Yolu
+E055,N3-J3,NODE-B029,0.65,ACCESS,Yeşilvadi Apartmanı Giriş Yolu
+E056,N3-J1,NODE-B030,0.33,ACCESS,Yasemin Apartmanı Giriş Yolu
