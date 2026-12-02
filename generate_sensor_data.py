@@ -1,8 +1,8 @@
-"""Generate synthetic QUAKEWISE accelerometer readings.
+"""Generate synthetic QUAKEWISE accelerometer data using only Python stdlib.
 
-Ax and ay are in m/s². Time zero starts the post-event window.
-scenario is a ground-truth label for evaluation, not a detector input.
-quality describes sample integrity, independently of vibration amplitude.
+Each sensor has five 10-second reference windows and one 10-second
+post-event window. Every window starts at 0 s and samples at 50 Hz.
+Accelerations are in m/s². Labels are for evaluation only.
 """
 import argparse
 import csv
@@ -12,82 +12,89 @@ from pathlib import Path
 
 SAMPLE_RATE_HZ = 50
 WINDOW_SAMPLES = 10 * SAMPLE_RATE_HZ
-SCENARIOS = ("normal", "anomaly", "missing", "invalid", "no_sensor")
-FIELDS = (
-    "building_id", "time_s", "ax", "ay", "phase", "sensor_available",
-    "quality", "scenario", "source",
-)
+REFERENCE_WINDOWS = 5
+DATA_FIELDS = ("building_id", "window", "window_id", "time_s", "ax", "ay")
+LABEL_FIELDS = ("building_id", "window", "window_id", "scenario")
 
 
-def read_building_ids(path):
-    if path is None:
-        return [f"B{i:03d}" for i in range(1, 31)]
+def read_sensor_ids(path):
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
-        if "building_id" not in (reader.fieldnames or []):
-            raise ValueError("buildings.csv requires a building_id column.")
-        ids = [row["building_id"].strip() for row in reader]
-    if not ids or "" in ids or len(ids) != len(set(ids)):
-        raise ValueError("building_id values must be nonempty and unique.")
-    return ids
+        if not {"building_id", "has_sensor"}.issubset(reader.fieldnames or []):
+            raise ValueError("buildings.csv requires building_id and has_sensor.")
+        buildings = {}
+        for row in reader:
+            building_id = (row["building_id"] or "").strip()
+            has_sensor = (row["has_sensor"] or "").strip()
+            if not building_id or building_id in buildings or has_sensor not in {"0", "1"}:
+                raise ValueError("Expected unique building IDs and has_sensor values of 0 or 1.")
+            buildings[building_id] = has_sensor == "1"
+    if not buildings:
+        raise ValueError("buildings.csv has no building records.")
+    return sorted(building_id for building_id, available in buildings.items() if available)
 
 
-def generate_rows(building_ids, seed):
-    rng = random.Random(seed)
-    for index, building_id in enumerate(building_ids):
-        scenario = SCENARIOS[index % len(SCENARIOS)]
-        if scenario == "no_sensor":
-            yield building_id, "", "", "", "", 0, "NO_SENSOR", scenario, "synthetic"
-            continue
+def generate_window(rng, building_id, window, window_id, scenario, frequency, amplitude):
+    phase = rng.uniform(0, math.tau)
+    for sample in range(WINDOW_SAMPLES):
+        time_s = sample / SAMPLE_RATE_HZ
+        angle = math.tau * frequency * time_s + phase
+        ax = amplitude * math.sin(angle) + rng.gauss(0, 0.012)
+        ay = 0.8 * amplitude * math.cos(angle) + rng.gauss(0, 0.012)
+        if scenario == "ANOMALY":
+            ringing = 0.65 * math.exp(-time_s / 5)
+            wave = math.tau * 5.5 * time_s
+            ax += ringing * math.sin(wave)
+            ay += 0.6 * ringing * math.cos(wave)
 
-        frequency = rng.uniform(1.6, 3.4)
-        amplitude = rng.uniform(0.035, 0.075)
-        phase_offset = rng.uniform(0, math.tau)
-        for sample in range(-WINDOW_SAMPLES, WINDOW_SAMPLES):
-            time_s = sample / SAMPLE_RATE_HZ
-            post_event = sample >= 0
-            phase = "post_event" if post_event else "reference"
-            angle = math.tau * frequency * time_s + phase_offset
-            ax = amplitude * math.sin(angle) + rng.gauss(0, 0.012)
-            ay = 0.8 * amplitude * math.cos(angle) + rng.gauss(0, 0.012)
-            if post_event and scenario == "anomaly":
-                ringing = 0.65 * math.exp(-time_s / 5)
-                wave = math.tau * 5.5 * time_s
-                ax += ringing * math.sin(wave)
-                ay += 0.6 * ringing * math.cos(wave)
-
-            ax, ay = f"{ax:.6f}", f"{ay:.6f}"
-            quality = "VALID"
-            if post_event and scenario == "missing" and 100 <= sample < 200:
-                ax, ay, quality = "", "", "MISSING"
-            if post_event and scenario == "invalid" and 100 <= sample < 200:
-                ax, ay, quality = "INVALID", "", "INVALID"
-
-            yield (
-                building_id, f"{time_s:.2f}", ax, ay, phase, 1,
-                quality, scenario, "synthetic",
-            )
+        x, y = f"{ax:.6f}", f"{ay:.6f}"
+        if 100 <= sample < 200:
+            if scenario == "MISSING":
+                x, y = "", ""
+            elif scenario == "INVALID":
+                x = "INVALID"
+        yield building_id, window, window_id, f"{time_s:.2f}", x, y
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("sensor_data.csv"))
-    parser.add_argument("--buildings", type=Path, help="Optional CSV with building_id.")
+    parser.add_argument("--buildings", type=Path, default=Path("data/scenario/buildings.csv"))
+    parser.add_argument("--output-dir", type=Path, default=Path("data/sensor"))
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
+    data_path = args.output_dir / "sensor_data.csv"
+    label_path = args.output_dir / "sensor_labels.csv"
+    if args.buildings.resolve() in {data_path.resolve(), label_path.resolve()}:
+        parser.error("Building input must differ from both output files.")
+
     try:
-        building_ids = read_building_ids(args.buildings)
-    except (OSError, ValueError, AttributeError) as error:
+        sensor_ids = read_sensor_ids(args.buildings)
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        rng = random.Random(args.seed)
+        post_scenarios = ("NORMAL", "NORMAL", "ANOMALY", "ANOMALY", "MISSING", "INVALID")
+
+        with data_path.open("w", encoding="utf-8", newline="") as data_file, \
+             label_path.open("w", encoding="utf-8", newline="") as label_file:
+            data_writer = csv.writer(data_file)
+            label_writer = csv.writer(label_file)
+            data_writer.writerow(DATA_FIELDS)
+            label_writer.writerow(LABEL_FIELDS)
+            for index, building_id in enumerate(sensor_ids):
+                frequency = rng.uniform(1.6, 3.4)
+                amplitude = rng.uniform(0.035, 0.075)
+                for window_id in range(1, REFERENCE_WINDOWS + 2):
+                    window = "REFERENCE"
+                    scenario = "NORMAL"
+                    if window_id == REFERENCE_WINDOWS + 1:
+                        window = "POST_EVENT"
+                        scenario = post_scenarios[index % len(post_scenarios)]
+                    data_writer.writerows(generate_window(
+                        rng, building_id, window, window_id, scenario, frequency, amplitude,
+                    ))
+                    label_writer.writerow((building_id, window, window_id, scenario))
+    except (OSError, ValueError) as error:
         parser.error(str(error))
-
-    if args.buildings and args.buildings.resolve() == args.output.resolve():
-        parser.error("Output must differ from the buildings input.")
-
-    with args.output.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(FIELDS)
-        writer.writerows(generate_rows(building_ids, args.seed))
 
 
 if __name__ == "__main__":
