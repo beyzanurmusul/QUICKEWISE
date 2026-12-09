@@ -1,0 +1,50 @@
+node_id,node_type,neighborhood,x_km,y_km,node_name
+C01,CENTER,,2.000,1.600,Afet Koordinasyon Merkezi
+N1-J1,JUNCTION,N1,0.000,0.000,Atatürk Caddesi - Menekşe Sokak Kavşağı
+N1-J2,JUNCTION,N1,0.500,0.000,Atatürk Caddesi - Zeytinlik Caddesi Kavşağı
+N1-J3,JUNCTION,N1,1.000,0.000,Atatürk Caddesi - Kardelen Sokak Kavşağı
+N1-J4,JUNCTION,N1,0.000,0.500,Lale Sokak - Menekşe Sokak Kavşağı
+N1-J5,JUNCTION,N1,0.500,0.500,Lale Sokak - Zeytinlik Caddesi Kavşağı
+N1-J6,JUNCTION,N1,1.000,0.500,Lale Sokak - Kardelen Sokak Kavşağı
+N2-J1,JUNCTION,N2,3.200,0.000,Cumhuriyet Caddesi - Gül Sokak Kavşağı
+N2-J2,JUNCTION,N2,3.700,0.000,Cumhuriyet Caddesi - İnönü Caddesi Kavşağı
+N2-J3,JUNCTION,N2,4.200,0.000,Cumhuriyet Caddesi - Manolya Sokak Kavşağı
+N2-J4,JUNCTION,N2,3.200,0.500,Akasya Sokak - Gül Sokak Kavşağı
+N2-J5,JUNCTION,N2,3.700,0.500,Akasya Sokak - İnönü Caddesi Kavşağı
+N2-J6,JUNCTION,N2,4.200,0.500,Akasya Sokak - Manolya Sokak Kavşağı
+N3-J1,JUNCTION,N3,1.600,3.000,Barış Caddesi - Defne Sokak Kavşağı
+N3-J2,JUNCTION,N3,2.100,3.000,Barış Caddesi - Fatih Caddesi Kavşağı
+N3-J3,JUNCTION,N3,2.600,3.000,Barış Caddesi - Erguvan Sokak Kavşağı
+N3-J4,JUNCTION,N3,1.600,3.500,Ihlamur Sokak - Defne Sokak Kavşağı
+N3-J5,JUNCTION,N3,2.100,3.500,Ihlamur Sokak - Fatih Caddesi Kavşağı
+N3-J6,JUNCTION,N3,2.600,3.500,Ihlamur Sokak - Erguvan Sokak Kavşağı
+NODE-B001,BUILDING,N1,1.049,-0.115,Bahar Apartmanı
+NODE-B002,BUILDING,N1,0.587,0.525,Toprak Apartmanı
+NODE-B003,BUILDING,N1,1.112,0.576,Başak Apartmanı
+NODE-B004,BUILDING,N1,1.131,0.371,Safir Apartmanı
+NODE-B005,BUILDING,N1,-0.137,-0.072,Nilüfer Apartmanı
+NODE-B006,BUILDING,N1,0.179,0.469,Sevgi Apartmanı
+NODE-B007,BUILDING,N1,0.105,-0.145,Park Apartmanı
+NODE-B008,BUILDING,N1,-0.122,0.353,Deniz Apartmanı
+NODE-B009,BUILDING,N1,0.362,0.487,Doğa Apartmanı
+NODE-B010,BUILDING,N1,0.658,0.019,Yonca Apartmanı
+NODE-B011,BUILDING,N2,3.258,0.097,Ufuk Apartmanı
+NODE-B012,BUILDING,N2,3.829,0.597,Kardeşler Apartmanı
+NODE-B013,BUILDING,N2,4.221,-0.089,Şafak Apartmanı
+NODE-B014,BUILDING,N2,3.123,0.348,Zümrüt Apartmanı
+NODE-B015,BUILDING,N2,3.321,0.428,Mercan Apartmanı
+NODE-B016,BUILDING,N2,3.740,-0.084,Pınar Apartmanı
+NODE-B017,BUILDING,N2,4.118,0.137,Meltem Apartmanı
+NODE-B018,BUILDING,N2,4.141,0.614,Kristal Apartmanı
+NODE-B019,BUILDING,N2,3.667,-0.122,Huzur Apartmanı
+NODE-B020,BUILDING,N2,3.608,0.356,Elif Apartmanı
+NODE-B021,BUILDING,N3,1.673,3.376,Selvi Apartmanı
+NODE-B022,BUILDING,N3,2.104,3.414,Umut Apartmanı
+NODE-B023,BUILDING,N3,2.754,3.074,Güven Apartmanı
+NODE-B024,BUILDING,N3,2.765,3.511,Güneş Apartmanı
+NODE-B025,BUILDING,N3,2.017,2.890,Karanfil Apartmanı
+NODE-B026,BUILDING,N3,2.502,3.395,Vadi Apartmanı
+NODE-B027,BUILDING,N3,2.156,3.333,İnci Apartmanı
+NODE-B028,BUILDING,N3,1.575,3.181,Mutlu Apartmanı
+NODE-B029,BUILDING,N3,2.571,3.182,Yeşilvadi Apartmanı
+NODE-B030,BUILDING,N3,1.572,3.106,Yasemin Apartmanı
